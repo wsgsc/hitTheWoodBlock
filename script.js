@@ -1,5 +1,6 @@
 // 获取DOM元素
 const woodfish = document.getElementById('woodfish');
+const stick = document.getElementById('stick');
 const meritCount = document.getElementById('meritCount');
 const meritPopup = document.getElementById('meritPopup');
 const ripple = document.getElementById('ripple');
@@ -7,6 +8,10 @@ const resetBtn = document.getElementById('resetBtn');
 
 // 功德计数器
 let merit = 0;
+
+// 防抖控制：上次敲击时间
+let lastKnockTime = 0;
+const knockInterval = 500; // 500毫秒间隔
 
 // 从本地存储加载功德值
 function loadMerit() {
@@ -100,6 +105,15 @@ function knockWoodfish(event) {
     // 阻止默认行为
     event.preventDefault();
 
+    // 检查是否在冷却时间内
+    const currentTime = Date.now();
+    if (currentTime - lastKnockTime < knockInterval) {
+        return; // 如果间隔小于500ms，直接返回
+    }
+
+    // 更新上次敲击时间
+    lastKnockTime = currentTime;
+
     // 增加功德
     merit++;
     updateMeritDisplay();
@@ -108,7 +122,13 @@ function knockWoodfish(event) {
     // 播放音效
     playKnockSound();
 
-    // 添加敲击动画
+    // 添加棍子敲击动画
+    stick.classList.add('hitting');
+    setTimeout(() => {
+        stick.classList.remove('hitting');
+    }, 500);
+
+    // 添加木鱼敲击动画
     woodfish.classList.add('knock');
     setTimeout(() => {
         woodfish.classList.remove('knock');
