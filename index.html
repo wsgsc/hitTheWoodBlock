@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <title>敲木鱼 - 功德+1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">电子木鱼</h1>
+
+        <div class="merit-display">
+            <div class="merit-text">功德</div>
+            <div class="merit-count" id="meritCount">0</div>
+        </div>
+
+        <div class="woodfish-container">
+            <div class="woodfish" id="woodfish">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 木鱼主体 -->
+                    <ellipse cx="100" cy="100" rx="80" ry="70" fill="#8B4513" stroke="#654321" stroke-width="3"/>
+                    <ellipse cx="100" cy="95" rx="70" ry="60" fill="#A0522D"/>
+
+                    <!-- 木鱼纹理 -->
+                    <path d="M 40 90 Q 100 70 160 90" stroke="#654321" stroke-width="2" fill="none" opacity="0.5"/>
+                    <path d="M 40 100 Q 100 80 160 100" stroke="#654321" stroke-width="2" fill="none" opacity="0.5"/>
+                    <path d="M 40 110 Q 100 90 160 110" stroke="#654321" stroke-width="2" fill="none" opacity="0.5"/>
+
+                    <!-- 木鱼开口 -->
+                    <ellipse cx="100" cy="120" rx="30" ry="15" fill="#654321"/>
+                    <ellipse cx="100" cy="118" rx="25" ry="12" fill="#3d2817"/>
+                </svg>
+            </div>
+
+            <!-- 敲击特效 -->
+            <div class="ripple" id="ripple"></div>
+        </div>
+
+        <div class="merit-popup" id="meritPopup">功德+1</div>
+
+        <div class="footer">
+            <p>点击木鱼积累功德</p>
+            <button class="reset-btn" id="resetBtn">重置功德</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
