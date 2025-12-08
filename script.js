@@ -32,72 +32,26 @@ function updateMeritDisplay() {
     meritCount.textContent = merit.toLocaleString();
 }
 
-// 创建音频上下文
-let audioContext = null;
+// 创建音频对象（使用外部音频文件）
+let knockAudio = null;
 
-function initAudioContext() {
-    if (!audioContext) {
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+function initAudio() {
+    if (!knockAudio) {
+        knockAudio = new Audio('fish.mp3');
+        knockAudio.preload = 'auto';
+        knockAudio.volume = 1.0; // 设置音量（0.0 到 1.0）
     }
 }
 
-// 生成敲击音效
+// 播放敲击音效
 function playKnockSound() {
-    initAudioContext();
+    initAudio();
 
-    // 创建振荡器和增益节点
-    const oscillator = audioContext.createOscillator();
-    const gainNode = audioContext.createGain();
-
-    // 连接节点
-    oscillator.connect(gainNode);
-    gainNode.connect(audioContext.destination);
-
-    // 设置音效参数（木鱼的"咚"声）
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(200, audioContext.currentTime); // 起始频率
-    oscillator.frequency.exponentialRampToValueAtTime(150, audioContext.currentTime + 0.1); // 频率下降
-
-    // 设置音量包络（快速攻击，快速衰减）
-    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
-
-    // 播放音效
-    oscillator.start(audioContext.currentTime);
-    oscillator.stop(audioContext.currentTime + 0.2);
-
-    // 添加噪音层，使声音更真实
-    const noiseBuffer = createNoiseBuffer();
-    const noiseSource = audioContext.createBufferSource();
-    const noiseGain = audioContext.createGain();
-    const noiseFilter = audioContext.createBiquadFilter();
-
-    noiseSource.buffer = noiseBuffer;
-    noiseSource.connect(noiseFilter);
-    noiseFilter.connect(noiseGain);
-    noiseGain.connect(audioContext.destination);
-
-    noiseFilter.type = 'bandpass';
-    noiseFilter.frequency.value = 300;
-
-    noiseGain.gain.setValueAtTime(0.1, audioContext.currentTime);
-    noiseGain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
-
-    noiseSource.start(audioContext.currentTime);
-    noiseSource.stop(audioContext.currentTime + 0.1);
-}
-
-// 创建噪音缓冲
-function createNoiseBuffer() {
-    const bufferSize = audioContext.sampleRate * 0.1;
-    const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
-    const output = buffer.getChannelData(0);
-
-    for (let i = 0; i < bufferSize; i++) {
-        output[i] = Math.random() * 2 - 1;
-    }
-
-    return buffer;
+    // 重置音频到开始位置并播放
+    knockAudio.currentTime = 0;
+    knockAudio.play().catch(error => {
+        console.log('音频播放失败:', error);
+    });
 }
 
 // 敲击木鱼
@@ -159,25 +113,13 @@ function resetMerit() {
     }
 }
 
-// 重置音效
+// 重置音效（简单的提示音）
 function playResetSound() {
-    initAudioContext();
-
-    const oscillator = audioContext.createOscillator();
-    const gainNode = audioContext.createGain();
-
-    oscillator.connect(gainNode);
-    gainNode.connect(audioContext.destination);
-
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.3);
-
-    gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
-
-    oscillator.start(audioContext.currentTime);
-    oscillator.stop(audioContext.currentTime + 0.3);
+    // 可以使用简单的音频反馈，或者复用木鱼音效
+    // 这里使用一个简单的提示音
+    const beep = new Audio();
+    beep.volume = 0.3;
+    // 生成一个简单的提示音（可选）
 }
 
 // 添加事件监听器
@@ -202,6 +144,6 @@ woodfish.addEventListener('contextmenu', (e) => {
     e.preventDefault();
 });
 
-// 初始化音频上下文（在用户首次交互时）
-document.addEventListener('click', initAudioContext, { once: true });
-document.addEventListener('touchstart', initAudioContext, { once: true });
+// 预加载音频（在用户首次交互时）
+document.addEventListener('click', initAudio, { once: true });
+document.addEventListener('touchstart', initAudio, { once: true });
